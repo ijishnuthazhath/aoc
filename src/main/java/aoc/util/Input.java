@@ -14,6 +14,11 @@ public class Input {
         }
     }
 
+    public static char[] charArrayFromString(final String path) {
+        final String line = lines(path).getFirst();
+        return line.toCharArray();
+    }
+
     public static char[][] grid(final String path) {
         final var lines = lines(path);
 
@@ -21,8 +26,8 @@ public class Input {
         final var cols = lines.getFirst().length();
 
         final char[][] grid = new char[rows][cols];
-        for (int i=0; i<rows; i++) {
-            for(int j=0; j<cols; j++) {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
                 grid[i][j] = lines.get(i).charAt(j);
             }
         }
@@ -52,5 +57,11 @@ public class Input {
     public static String[] commaSeparatedValues(final String path) {
         final String theContent = raw("src/main/resources/" + path);
         return theContent.split(",");
+    }
+
+    public static void printCharGrid(final char[][] grid) {
+        for (char[] chars : grid) {
+            System.out.println(Arrays.toString(chars));
+        }
     }
 }
